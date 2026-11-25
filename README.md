@@ -12,6 +12,7 @@ Built with Java 21, Spring Boot and MySQL.
 - **MySQL**
 - **Lombok**
 - **Maven**
+- **Spring Security** (HTTP Basic)
 
 ## Domain Model
 
@@ -43,6 +44,20 @@ Built with Java 21, Spring Boot and MySQL.
 | DELETE | `/api/subeler/{id}` | Delete a branch |
 
 More endpoints will be added as the project grows.
+
+## Authentication
+
+All endpoints require HTTP Basic authentication. Requests without valid credentials return `401 Unauthorized`.
+
+The username and password are not stored in the code. They are read from configuration (see Setup and Running with Docker).
+
+Example with curl (you will be asked for the password):
+
+```bash
+curl -u your_username http://localhost:8080/api/subeler
+```
+
+In Postman: Authorization tab → Basic Auth → enter your username and password.
 
 ## Error Handling
 
@@ -93,6 +108,8 @@ Currently this applies to `POST /api/subeler`: `subeAdi`, `sehir` and `adres` ar
 
 ```properties
    spring.datasource.password=your_password
+   spring.security.user.name=your_username
+   spring.security.user.password=your_app_password
 ```
 
 This file is listed in `.gitignore`, so your password is never committed.
@@ -148,10 +165,12 @@ Rules:
 
 Requirements: only Docker (Java, Maven and MySQL run inside containers).
 
-1. Create your `.env` file from the example and set a password:
-   ```
+1. Create your `.env` file from the example and fill in your own values
+   (MySQL password, app username and app password):
+```
    cp .env.example .env
-   ```
+```
+
 2. Start the app and the database:
    ```
    docker compose up --build
@@ -165,13 +184,14 @@ The MySQL data is stored in a Docker volume, so it is kept when containers are r
 When running with Docker, the database is filled with sample data on startup (`src/main/resources/data.sql`):
 3 branches, 5 cars (one of them not available), 3 customers and 2 rentals.
 
-You can try the API right away, for example `GET http://localhost:8080/api/araclar`.
+You can try the API right away with your username and password (Basic Auth), for example `GET http://localhost:8080/api/araclar`.
 
 Sample data is only loaded in Docker (`SPRING_SQL_INIT_MODE: always` in `docker-compose.yml`).
 When running the app locally (e.g. from the IDE), your own database is not changed.
 Restarting the app does not create duplicates. To reset the database to the sample data, use `docker compose down -v`.
 
 To stop: `Ctrl+C` or `docker compose down`. To also delete the data: `docker compose down -v`.
+
 
 ## Roadmap
 
@@ -180,3 +200,4 @@ To stop: `Ctrl+C` or `docker compose down`. To also delete the data: `docker com
 - [x] Rental feature linking customers, cars and branches
 - [x] Running with Docker
 - [x] Request validation (branches)
+- [x] Authentication (HTTP Basic)
