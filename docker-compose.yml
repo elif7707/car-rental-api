@@ -5,8 +5,8 @@ services:
     ports:
       - "127.0.0.1:3307:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: arackiralama
+       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+       MYSQL_DATABASE: arackiralama
     volumes:
       - mysql-data:/var/lib/mysql
     healthcheck:
@@ -24,8 +24,10 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/arackiralama?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       SPRING_SQL_INIT_MODE: always
-      SPRING_SECURITY_USER_NAME: ${APP_USER_NAME}
-      SPRING_SECURITY_USER_PASSWORD: ${APP_USER_PASSWORD}
+      # SPRING_SECURITY_USER_NAME: ${APP_USER_NAME}
+      # SPRING_SECURITY_USER_PASSWORD: ${APP_USER_PASSWORD}
+      APP_ADMIN_USERNAME: ${APP_USER_NAME}
+      APP_ADMIN_PASSWORD: ${APP_USER_PASSWORD}
     depends_on:
       mysql:
         condition: service_healthy
