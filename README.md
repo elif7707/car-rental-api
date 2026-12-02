@@ -49,6 +49,10 @@ More endpoints will be added as the project grows.
 
 All endpoints require HTTP Basic authentication. Requests without valid credentials return `401 Unauthorized`.
 
+- User information is stored in 'kullanicilar' table in database.
+- Passwords are stored hashed using BCrypt.
+- When the application starts, an admin user is created if one does not already exist in the table. The username and password are retrieved from the configuration.
+
 The username and password are not stored in the code. They are read from configuration (see Setup and Running with Docker).
 
 Example with curl (you will be asked for the password):
@@ -104,12 +108,12 @@ Currently this applies to `POST /api/subeler`: `subeAdi`, `sehir` and `adres` ar
    cd car-rental-api
 ```
 
-2. Create `src/main/resources/application-local.properties` with your MySQL password:
+2. Create `src/main/resources/application-local.properties` with your MySQL password and the admin user:
 
 ```properties
-   spring.datasource.password=your_password
-   spring.security.user.name=your_username
-   spring.security.user.password=your_app_password
+spring.datasource.password=your_password
+app.admin.username=your_username
+app.admin.password=your_app_password
 ```
 
 This file is listed in `.gitignore`, so your password is never committed.
@@ -170,6 +174,7 @@ Requirements: only Docker (Java, Maven and MySQL run inside containers).
 ```
    cp .env.example .env
 ```
+`APP_USER_NAME` and `APP_USER_PASSWORD` in `.env` are the credentials of the admin user created on first startup.
 
 2. Start the app and the database:
    ```
@@ -192,6 +197,7 @@ Restarting the app does not create duplicates. To reset the database to the samp
 
 To stop: `Ctrl+C` or `docker compose down`. To also delete the data: `docker compose down -v`.
 
+You can connect to MySQL with a database tool (such as MySQL Workbench) at `127.0.0.1:3307`, using the user `root` and the `MYSQL_ROOT_PASSWORD` from `.env`.
 
 ## Roadmap
 
@@ -201,3 +207,4 @@ To stop: `Ctrl+C` or `docker compose down`. To also delete the data: `docker com
 - [x] Running with Docker
 - [x] Request validation (branches)
 - [x] Authentication (HTTP Basic)
+- [x] Users stored in the database with BCrypt-hashed passwords
