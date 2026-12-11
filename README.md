@@ -18,30 +18,30 @@ Built with Java 21, Spring Boot and MySQL.
 
 | Entity | Table | Description |
 |---|---|---|
-| `Arac` | `araclar` | Cars: brand, model, daily price, year, segment, availability |
-| `Musteri` | `musteriler` | Customers: name, surname, age, driving license year |
-| `Sube` | `sube` | Branches: name, city, address |
-| `Kiralama` | `kiralamalar` | Rentals (in progress) |
+| `Car` | `cars` | Cars: brand, model, daily price, year, segment, availability |
+| `Customer` | `customers` | Customers: first name, last name, age, driving license year |
+| `Branch` | `branches` | Branches: name, city, address |
+| `Rental` | `rentals` | Rentals: car, customer, pickup branch, dates, total price |
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/araclar` | List all cars |
-| GET | `/api/araclar/{id}` | Get a car by id |
-| POST | `/api/araclar` | Add a new car |
-| PUT | `/api/araclar/{id}` | Update a car |
-| DELETE | `/api/araclar/{id}` | Delete a car |
-| GET | `/api/musteriler` | List all customers |
-| GET | `/api/musteriler/{id}` | Get a customer by id |
-| POST | `/api/musteriler` | Add a new customer |
-| PUT | `/api/musteriler/{id}` | Update a customer |
-| DELETE | `/api/musteriler/{id}` | Delete a customer |
-| GET | `/api/subeler` | List all branches |
-| GET | `/api/subeler/{id}` | Get a branch by id |
-| POST | `/api/subeler` | Add a new branch |
-| PUT | `/api/subeler/{id}` | Update a branch |
-| DELETE | `/api/subeler/{id}` | Delete a branch |
+| GET | `/api/cars` | List all cars |
+| GET | `/api/cars/{id}` | Get a car by id |
+| POST | `/api/cars` | Add a new car |
+| PUT | `/api/cars/{id}` | Update a car |
+| DELETE | `/api/cars/{id}` | Delete a car |
+| GET | `/api/customers` | List all customers |
+| GET | `/api/customers/{id}` | Get a customer by id |
+| POST | `/api/customers` | Add a new customer |
+| PUT | `/api/customers/{id}` | Update a customer |
+| DELETE | `/api/customers/{id}` | Delete a customer |
+| GET | `/api/branches` | List all branches |
+| GET | `/api/branches/{id}` | Get a branch by id |
+| POST | `/api/branches` | Add a new branch |
+| PUT | `/api/branches/{id}` | Update a branch |
+| DELETE | `/api/branches/{id}` | Delete a branch |
 
 More endpoints will be added as the project grows.
 
@@ -49,7 +49,7 @@ More endpoints will be added as the project grows.
 
 All endpoints require HTTP Basic authentication. Requests without valid credentials return `401 Unauthorized`.
 
-- User information is stored in 'kullanicilar' table in database.
+- User information is stored in `users` table in database.
 - Passwords are stored hashed using BCrypt.
 - When the application starts, an admin user is created if one does not already exist in the table. The username and password are retrieved from the configuration.
 
@@ -58,7 +58,7 @@ The username and password are not stored in the code. They are read from configu
 Example with curl (you will be asked for the password):
 
 ```bash
-curl -u your_username http://localhost:8080/api/subeler
+curl -u your_username http://localhost:8080/api/branches
 ```
 
 In Postman: Authorization tab → Basic Auth → enter your username and password.
@@ -74,7 +74,7 @@ When a requested resource does not exist, the API returns `404 Not Found` with a
 }
 ```
 
-This applies to `GET`, `PUT` and `DELETE` requests on `/api/araclar/{id}`, `/api/musteriler/{id}` and `/api/subeler/{id}`.
+This applies to `GET`, `PUT` and `DELETE` requests on `/api/cars/{id}`, `/api/customers/{id}` and `/api/branches/{id}`.
 
 
 When a request body is invalid, the API returns `400 Bad Request` with the invalid fields:
@@ -83,13 +83,13 @@ When a request body is invalid, the API returns `400 Bad Request` with the inval
 {
   "status": 400,
   "errors": {
-    "subeAdi": "must not be blank",
-    "sehir": "must not be blank"
+    "name": "must not be blank",
+    "city": "must not be blank"
   }
 }
 ```
 
-Currently this applies to `POST /api/subeler`: `subeAdi`, `sehir` and `adres` are required.
+Currently this applies to `POST /api/branches`: `name`, `city` and `address` are required.
 
 
 ## Getting Started
@@ -124,44 +124,44 @@ This file is listed in `.gitignore`, so your password is never committed.
    ./mvnw spring-boot:run
 ```
 
-The `arackiralama` database is created automatically on first run.
+The `car_rental` database is created automatically on first run.
 
 ### Rentals
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/kiralamalar` | List all rentals |
-| POST | `/api/kiralamalar` | Create a rental |
+| GET | `/api/rentals` | List all rentals |
+| POST | `/api/rentals` | Create a rental |
 
 Example request:
 
 ```json
 {
-    "aracId": 3, "musteriId": 3, "alisSubesiId": 3,
-      "baslangicTarihi": "2026-12-20", "bitisTarihi": "2026-12-22" 
+    "carId": 3, "customerId": 3, "pickupBranchId": 3,
+    "startDate": "2026-12-20", "endDate": "2026-12-22"
 }
 ```
 Example response:
 
 ```json
 {
-     "aracMarka": "Toyota",
-     "aracModel": "Corolla",
-     "baslangicTarihi": "2026-12-20",
-     "bitisTarihi": "2026-12-22",
-     "kiralamaId": 3,
-     "musteriAd": "Zeynep",
-     "musteriSoyad": "Kaya",
-     "subeAdi": "Çankaya Şubesi",
-     "toplamUcret": 3600.0
+     "carBrand": "Toyota",
+     "carModel": "Corolla",
+     "startDate": "2026-12-20",
+     "endDate": "2026-12-22",
+     "rentalId": 3,
+     "customerFirstName": "Zeynep",
+     "customerLastName": "Kaya",
+     "branchName": "Çankaya Şubesi",
+     "totalPrice": 3600.0
 }
 ```
-Rental endpoints return a response DTO (KiralamaCevabi) instead of the entity, so only the needed fields are exposed.
+Rental endpoints return a response DTO (`RentalResponse`) instead of the entity, so only the needed fields are exposed.
 
 Rules:
 - The total price is calculated automatically: number of days (start and end included) × daily price.
 - The end date cannot be before the start date → `400`
-- The car must be available (`musaitMi = true`) → otherwise `409`
+- The car must be available (`available = true`) → otherwise `409`
 - The car cannot be rented for overlapping dates → `409`
 - The car, customer and branch must exist → otherwise `404`
 
@@ -189,7 +189,7 @@ The MySQL data is stored in a Docker volume, so it is kept when containers are r
 When running with Docker, the database is filled with sample data on startup (`src/main/resources/data.sql`):
 3 branches, 5 cars (one of them not available), 3 customers and 2 rentals.
 
-You can try the API right away with your username and password (Basic Auth), for example `GET http://localhost:8080/api/araclar`.
+You can try the API right away with your username and password (Basic Auth), for example `GET http://localhost:8080/api/cars`.
 
 Sample data is only loaded in Docker (`SPRING_SQL_INIT_MODE: always` in `docker-compose.yml`).
 When running the app locally (e.g. from the IDE), your own database is not changed.
