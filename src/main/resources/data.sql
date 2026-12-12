@@ -4,9 +4,9 @@
 
 -- 1. Branches (no dependencies)
 INSERT IGNORE INTO branches (id, name, city, address) VALUES
-(1, 'Kadıköy Şubesi', 'İstanbul', 'Moda Cad. No:10'),
-(2, 'Beşiktaş Şubesi', 'İstanbul', 'Barbaros Blv. No:25'),
-(3, 'Çankaya Şubesi', 'Ankara', 'Atatürk Blv. No:100');
+(1, 'Baker Street Branch', 'London', '221 Baker Street'),
+(2, 'Mitte Branch', 'Berlin', 'Friedrichstraße 43'),
+(3, 'Kadıköy Branch', 'Istanbul', 'Moda Street No:10');
 
 -- 2. Cars (no dependencies)
 INSERT IGNORE INTO cars (id, brand, model, year, segment, daily_price, available) VALUES
@@ -21,9 +21,9 @@ INSERT IGNORE INTO cars (id, brand, model, year, segment, daily_price, available
 
 -- 3. Customers (no dependencies)
 INSERT IGNORE INTO customers (id, first_name, last_name, age, license_year) VALUES
-(1, 'Ayşe', 'Yılmaz', 30, 2014),
-(2, 'Mehmet', 'Demir', 45, 2000),
-(3, 'Zeynep', 'Kaya', 24, 2021);
+(1, 'Emma', 'Johnson', 30, 2014),
+(2, 'Lukas', 'Schmidt', 45, 2000),
+(3, 'Sofia', 'Rossi', 24, 2021);
 
 -- 4. Rentals (depend on cars, customers and branches)
 INSERT IGNORE INTO rentals (id, car_id, customer_id, pickup_branch_id, start_date, end_date, total_price) VALUES

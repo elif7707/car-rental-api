@@ -150,9 +150,9 @@ Example response:
      "startDate": "2026-12-20",
      "endDate": "2026-12-22",
      "rentalId": 3,
-     "customerFirstName": "Zeynep",
-     "customerLastName": "Kaya",
-     "branchName": "Çankaya Şubesi",
+     "customerFirstName": "Sofia",
+     "customerLastName": "Rossi",
+     "branchName": "Kadıköy Branch",
      "totalPrice": 3600.0
 }
 ```
