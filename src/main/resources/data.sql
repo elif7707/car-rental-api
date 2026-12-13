@@ -6,7 +6,7 @@
 INSERT IGNORE INTO branches (id, name, city, address) VALUES
 (1, 'Baker Street Branch', 'London', '221 Baker Street'),
 (2, 'Mitte Branch', 'Berlin', 'Friedrichstraße 43'),
-(3, 'Kadıköy Branch', 'Istanbul', 'Moda Street No:10');
+(3, 'Le Marais Branch', 'Paris', '12 Rue de Rivoli');
 
 -- 2. Cars (no dependencies)
 INSERT IGNORE INTO cars (id, brand, model, year, segment, daily_price, available) VALUES

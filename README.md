@@ -152,7 +152,7 @@ Example response:
      "rentalId": 3,
      "customerFirstName": "Sofia",
      "customerLastName": "Rossi",
-     "branchName": "Kadıköy Branch",
+     "branchName": "Le Marais Branch",
      "totalPrice": 3600.0
 }
 ```
@@ -198,6 +198,12 @@ Restarting the app does not create duplicates. To reset the database to the samp
 To stop: `Ctrl+C` or `docker compose down`. To also delete the data: `docker compose down -v`.
 
 You can connect to MySQL with a database tool (such as MySQL Workbench) at `127.0.0.1:3307`, using the user `root` and the `MYSQL_ROOT_PASSWORD` from `.env`.
+
+## How this project was built
+
+I built this project step by step while learning Java and Spring Boot.
+I used an AI assistant as a tutor to explain concepts and review my code.
+The translation of names from Turkish to English was done with AI assistance.
 
 ## Roadmap
 
