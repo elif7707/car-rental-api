@@ -34,7 +34,7 @@ public class AdminInitializer implements CommandLineRunner {
         AppUser admin = new AppUser();
         admin.setUsername(adminUsername);
         admin.setPassword(passwordEncoder.encode(adminPassword));   // not direct password, a BCrypt hash
-        admin.setRole("ADMIN");
+        admin.setRole(Role.ADMIN);
 
         // 3. Save to database
         appUserRepository.save(admin);
